@@ -1,0 +1,16 @@
+{
+  "name": "Chroma AI — Image to Gradient",
+  "id": "chroma-ai-gradient-synth",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma", "figjam"],
+  "capabilities": [],
+  "enableProposedApi": false,
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "reasoning": "Chroma AI performs all image analysis (K-Means color quantization, gradient direction, noise sampling) locally inside the plugin sandbox. No image data leaves the user's machine."
+  },
+  "permissions": []
+}

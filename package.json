@@ -1,0 +1,25 @@
+{
+  "name": "chroma-ai-figma-plugin",
+  "version": "1.0.0",
+  "description": "Chroma AI — Intelligent Image-to-Gradient Vector Synthesis Plugin for Figma. Turns raster gradient images into 100% editable native Figma gradient fills, paint styles, and vector mesh groups.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "node build.mjs && node scripts/package.mjs"
+  },
+  "keywords": [
+    "figma",
+    "figma-plugin",
+    "gradient",
+    "color",
+    "kmeans",
+    "design-system"
+  ],
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.100.2",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.3"
+  }
+}

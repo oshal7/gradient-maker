@@ -1,0 +1,61 @@
+name: Build Chroma AI Plugin
+
+# Builds the importable Figma plugin bundle (manifest.json + dist/) on every
+# push and PR, and attaches a ready-to-import zip to any tagged release.
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build plugin (code.js + ui.html)
+        run: npm run build
+
+      - name: Verify importable bundle
+        run: |
+          test -f manifest.json
+          test -f dist/code.js
+          test -f dist/ui.html
+          echo "✅ Importable Figma bundle present: manifest.json + dist/"
+
+      - name: Package zip
+        run: npm run package
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chroma-ai-plugin
+          path: |
+            manifest.json
+            dist/code.js
+            dist/ui.html
+          if-no-files-found: error
+
+      - name: Attach zip to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: chroma-ai-plugin-*.zip
